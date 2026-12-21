@@ -11,3 +11,6 @@
   Cache-Control: public, max-age=604800
 /img/*
   Cache-Control: public, max-age=604800
+/loja/*
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: https://www.raptorracing.com.br
