@@ -1,7 +1,7 @@
-/* Raptor Racing — upsell "invisível" na página de produto da loja Tray.
-   Ao clicar em Comprar, abre um painel "Complete seu kit" com até 2 itens
+/* Raptor Racing \u2014 upsell "invis\u00edvel" na p\u00e1gina de produto da loja Tray.
+   Ao clicar em Comprar, abre um painel "Complete seu kit" com at\u00e9 2 itens
    relacionados. Cada item entra no carrinho com 1 clique (API do carrinho da
-   Tray), sem sair da página. Depois o cliente segue para o carrinho normal. */
+   Tray), sem sair da p\u00e1gina. Depois o cliente segue para o carrinho normal. */
 (function () {
   'use strict';
   if (window.__rrUpsell) return;
@@ -9,11 +9,11 @@
 
   // Categoria do produto atual -> produtos sugeridos (ids da Tray).
   var MAP = {
-    '23': [207, 215], '35': [215, 207],                       // capacetes, óculos
+    '23': [207, 215], '35': [215, 207],                       // capacetes, \u00f3culos
     '13': [215, 131], '25': [215, 131], '27': [215, 131], '29': [215, 131],
     '31': [215, 131], '33': [215, 131], '67': [215, 131], '77': [215, 131], '79': [215, 131],
     '17': [215, 131], '47': [215, 131], '49': [215, 131], '51': [215, 131], '69': [215, 131], '93': [215, 131],
-    '75': [205, 125],                                          // galões
+    '75': [205, 125],                                          // gal\u00f5es
     '83': [195, 197],                                          // travas de pneu
     '101': [187, 189], '21': [187, 189], '59': [187, 189], '61': [187, 189], '63': [187, 189],
     '15': [183, 139], '39': [183, 139], '41': [183, 139], '43': [139, 131], '45': [183, 139],
@@ -27,12 +27,14 @@
   var MAX = 2;
 
   var BTN_SEL = '#button-buy, .botao-comprar';
-  var form = document.querySelector('[data-app="product.buy-form"]');
-  if (!form) return;
-  var btn = null;
-  var session = document.documentElement.getAttribute('data-session');
-  var currentId = String(form.getAttribute('data-id') || '');
-  if (!session || !currentId) return;
+  // O tema monta a caixa de compra depois do carregamento, ent\u00e3o tudo \u00e9 lido na hora do clique.
+  var form = null, btn = null, session = '', currentId = '';
+  function refresh(b) {
+    form = (b && b.closest('[data-app="product.buy-form"]')) || document.querySelector('[data-app="product.buy-form"]');
+    session = document.documentElement.getAttribute('data-session') || '';
+    currentId = form ? String(form.getAttribute('data-id') || '') : '';
+    return !!(form && session && currentId);
+  }
 
   var shown = false, passThrough = false, offersPromise = null;
 
@@ -159,12 +161,12 @@
 
     box.innerHTML =
       '<button type="button" class="rr-up__x" aria-label="Fechar">&times;</button>' +
-      '<div class="rr-up__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Ótima escolha!</div>' +
+      '<div class="rr-up__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>\u00d3tima escolha!</div>' +
       '<h3 id="rr-up-title">Complete seu kit</h3>' +
       '<p class="rr-up__sub">Quem leva esse produto costuma levar junto. Adicione com 1 clique:</p>' +
       items +
       '<button type="button" class="rr-up__go">Continuar compra</button>' +
-      '<button type="button" class="rr-up__skip">Não, obrigado</button>';
+      '<button type="button" class="rr-up__skip">N\u00e3o, obrigado</button>';
 
     document.body.appendChild(bg);
     document.body.appendChild(box);
@@ -201,11 +203,11 @@
       var add = e.target.closest('.rr-up__add');
       if (add && !add.disabled) {
         add.disabled = true;
-        add.textContent = 'Adicionando…';
+        add.textContent = 'Adicionando\u2026';
         addToCart(add.getAttribute('data-id')).then(function (ok) {
           if (ok) {
             add.classList.add('done');
-            add.textContent = '✓ Adicionado';
+            add.textContent = '\u2713 Adicionado';
             try { if (window.dataLayer) window.dataLayer.push({ event: 'rr_upsell_add', product_id: add.getAttribute('data-id') }); } catch (err) {}
           } else {
             add.disabled = false;
@@ -227,16 +229,16 @@
     return hasVar && (!sel || !sel.value || sel.value === '0');
   }
 
-  // Pré-carrega as ofertas para o painel abrir na hora.
-  if ('requestIdleCallback' in window) requestIdleCallback(loadOffers); else setTimeout(loadOffers, 1500);
+  // Pr\u00e9-carrega as ofertas para o painel abrir na hora.
+  setTimeout(function () { if (refresh()) loadOffers(); }, 2500);
 
-  // Escuta no documento (fase de captura): funciona mesmo se o tema recriar o botão.
+  // Escuta no documento (fase de captura): funciona mesmo se o tema recriar o bot\u00e3o.
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest(BTN_SEL);
     if (!b) return;
-    form = b.closest('[data-app="product.buy-form"]') || form;
-    btn = b;
     if (passThrough || shown) return;
+    if (!refresh(b)) return;
+    btn = b;
     if (needsVariation()) return; // deixa o tema pedir o tamanho/cor primeiro
     e.preventDefault();
     e.stopImmediatePropagation();

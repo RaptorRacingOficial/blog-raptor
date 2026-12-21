@@ -1,7 +1,7 @@
-/* Raptor Racing — "Oferta relâmpago" com contagem regressiva.
+/* Raptor Racing \u2014 "Oferta rel\u00e2mpago" com contagem regressiva.
    Vale para produtos da categoria "Ofertas da semana" (id 11) que estejam em
-   promoção com data final em até 30 dias. O relógio conta até 23:59:59 da
-   data final da promoção cadastrada na Tray (horário de Brasília). */
+   promo\u00e7\u00e3o com data final em at\u00e9 30 dias. O rel\u00f3gio conta at\u00e9 23:59:59 da
+   data final da promo\u00e7\u00e3o cadastrada na Tray (hor\u00e1rio de Bras\u00edlia). */
 (function () {
   'use strict';
   if (window.__rrFlash) return;
@@ -14,14 +14,14 @@
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function endOf(dateStr) { return new Date(dateStr + 'T23:59:59-03:00').getTime(); }
-  // Data final da oferta relâmpago (mude aqui para a próxima campanha).
+  // Data final da oferta rel\u00e2mpago (mude aqui para a pr\u00f3xima campanha).
   var END_DATE = '2026-12-31';
   function isFlash(p) {
     if (!p) return false;
     var promo = parseFloat(p.promotional_price || 0), price = parseFloat(p.price || 0);
     if (!(promo > 0 && promo < price)) return false;
     if (endOf(END_DATE) < Date.now()) return false;
-    // Só itens da marca Raptor entram na oferta relâmpago.
+    // S\u00f3 itens da marca Raptor entram na oferta rel\u00e2mpago.
     if (!/raptor/i.test(String(p.brand || '') + ' ' + String(p.name || ''))) return false;
     var cats = [String(p.category_id)].concat((p.related_categories || []).map(String));
     return cats.indexOf(String(CAT)) !== -1;
@@ -85,7 +85,7 @@
   }
   function fmtDate(d) { var a = d.split('-'); return a[2] + '/' + a[1]; }
 
-  // Página de produto
+  // P\u00e1gina de produto
   function productPage() {
     var form = document.querySelector('[data-app="product.buy-form"]');
     if (!form) return;
@@ -97,8 +97,8 @@
       var end = endOf(END_DATE);
       var box = document.createElement('div');
       box.className = 'rr-fl';
-      box.innerHTML = '<div class="rr-fl__top">' + BOLT + 'Oferta relâmpago · termina em</div>' + clockHTML() +
-        '<div class="rr-fl__note">Preço válido até ' + fmtDate(END_DATE) + ' às 23h59 ou enquanto durar o estoque.</div>';
+      box.innerHTML = '<div class="rr-fl__top">' + BOLT + 'Oferta rel\u00e2mpago \u00b7 termina em</div>' + clockHTML() +
+        '<div class="rr-fl__note">Pre\u00e7o v\u00e1lido at\u00e9 ' + fmtDate(END_DATE) + ' \u00e0s 23h59 ou enquanto durar o estoque.</div>';
       var anchor = form.querySelector('.box-price, .product-price, .price') || form.firstElementChild;
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
       else form.insertBefore(box, form.firstChild);
@@ -106,7 +106,7 @@
     });
   }
 
-  // Listagens (cards) e página "Ofertas da semana"
+  // Listagens (cards) e p\u00e1gina "Ofertas da semana"
   function listings() {
     var cards = document.querySelectorAll('article.product[data-ga4-id]');
     var isOffers = /^\/ofertas-da-semana/.test(location.pathname);
@@ -130,7 +130,7 @@
         if (getComputedStyle(img).position === 'static') img.style.position = 'relative';
         var tag = document.createElement('div');
         tag.className = 'rr-fl-tag';
-        tag.innerHTML = BOLT + 'Relâmpago';
+        tag.innerHTML = BOLT + 'Rel\u00e2mpago';
         img.appendChild(tag);
         var mini = document.createElement('div');
         mini.className = 'rr-fl-mini';
@@ -146,8 +146,8 @@
         if (h1 && !document.querySelector('.rr-fl--banner')) {
           var b = document.createElement('div');
           b.className = 'rr-fl rr-fl--banner';
-          b.innerHTML = '<div><div class="rr-fl__top">' + BOLT + 'Oferta relâmpago Raptor</div>' +
-            '<div class="rr-fl__title">Preços especiais até ' + fmtDate(minDate) + ' às 23h59</div></div>' + clockHTML();
+          b.innerHTML = '<div><div class="rr-fl__top">' + BOLT + 'Oferta rel\u00e2mpago Raptor</div>' +
+            '<div class="rr-fl__title">Pre\u00e7os especiais at\u00e9 ' + fmtDate(minDate) + ' \u00e0s 23h59</div></div>' + clockHTML();
           h1.parentNode.insertBefore(b, h1.nextSibling);
           bindClock(b, minEnd);
         }
