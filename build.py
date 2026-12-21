@@ -90,14 +90,14 @@ def ev_date(e):
     if a.month == b.month: return f'<b class="md">{a.day:02d}–{b.day:02d}</b><span>{MESES[a.month-1][:3]}</span>'
     return f'<b class="sm">{a.day:02d}/{a.month:02d}–{b.day:02d}/{b.month:02d}</b><span>{a.year}</span>'
 
-def ev_card(e, compact=False):
+def ev_card(e, compact=False, h='h3'):
     badge = '<span class="vip">Organizador parceiro</span>' if e.get("destaque") else ""
     extra = "" if compact else (f'<p class="ev-note">{esc(e["nota"])}</p>' if e.get("nota") else "") + \
         f'<p class="ev-src">Fonte: {esc(e.get("fonte", "organizador"))}. Confirme data e inscrições com o organizador.</p>'
     return (f'<article class="ev{" is-vip" if e.get("destaque") else ""}" data-uf="{esc(e["uf"])}" data-tipo="{esc(e["tipo"])}" '
             f'data-mes="{e["d0"]:%Y-%m}" data-fim="{e["d1"].isoformat()}">'
             f'<div class="ev-date">{ev_date(e)}</div><div class="ev-body"><div class="ev-tags"><span class="tag">{esc(e["tipo"])}</span>{badge}</div>'
-            f'<h3>{esc(e["nome"])}</h3><p class="ev-where">{esc(e["cidade"])} · {esc(e["uf"])}</p>{extra}</div>'
+            f'<{h}>{esc(e["nome"])}</{h}><p class="ev-where">{esc(e["cidade"])} · {esc(e["uf"])}</p>{extra}</div>'
             f'<a class="ev-cta" href="{esc(e["link"])}" rel="noopener" target="_blank">Ver evento</a></article>')
 
 def ev_ld(e):
@@ -229,7 +229,7 @@ def agenda(uf=None):
             f'<label>Mês<select id="f-mes" name="mes">{mopts}</select></label>'
             f'<div class="chips" role="group" aria-label="Modalidade">{chips}</div></form>'
             f'<p class="count" id="count" aria-live="polite">{len(evs)} evento{"s" if len(evs) != 1 else ""}</p>'
-            f'<div class="evs" id="evs">{"".join(ev_card(e) for e in (evs if uf else UPCOMING))}</div>'
+            f'<div class="evs" id="evs">{"".join(ev_card(e, h='h2') for e in (evs if uf else UPCOMING))}</div>'
             f'<div class="empty" id="empty" hidden><h2>Nenhum evento{empty_uf} por enquanto</h2>'
             f'<p>Organiza trilha, enduro ou motocross na sua região? Coloque seu evento aqui por R$ {CFG["plano_preco"]} por mês.</p>'
             f'<a class="btn" href="/anuncie/">Anunciar meu evento</a></div>'
