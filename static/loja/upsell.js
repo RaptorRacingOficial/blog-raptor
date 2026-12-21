@@ -26,10 +26,10 @@
   var DEFAULT = [139, 205];
   var MAX = 2;
 
+  var BTN_SEL = '#button-buy, .botao-comprar';
   var form = document.querySelector('[data-app="product.buy-form"]');
   if (!form) return;
-  var btn = form.querySelector('#button-buy, .botao-comprar, button[type="submit"]');
-  if (!btn) return;
+  var btn = null;
   var session = document.documentElement.getAttribute('data-session');
   var currentId = String(form.getAttribute('data-id') || '');
   if (!session || !currentId) return;
@@ -230,7 +230,12 @@
   // Pré-carrega as ofertas para o painel abrir na hora.
   if ('requestIdleCallback' in window) requestIdleCallback(loadOffers); else setTimeout(loadOffers, 1500);
 
-  btn.addEventListener('click', function (e) {
+  // Escuta no documento (fase de captura): funciona mesmo se o tema recriar o botão.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest(BTN_SEL);
+    if (!b) return;
+    form = b.closest('[data-app="product.buy-form"]') || form;
+    btn = b;
     if (passThrough || shown) return;
     if (needsVariation()) return; // deixa o tema pedir o tamanho/cor primeiro
     e.preventDefault();
