@@ -103,7 +103,7 @@ def page(title, desc, path, main, *, og=None, ld=None, kind="website", nav=None,
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{'<meta name="robots" content="noindex,follow">' if noindex else ''}
-<link rel="canonical" href="{url}"><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="/img/logo-raptor.png">
+<link rel="canonical" href="{url}"><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="{kind}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{og}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Blog Raptor Racing">
 <meta name="twitter:card" content="summary_large_image">
