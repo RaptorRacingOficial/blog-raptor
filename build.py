@@ -30,6 +30,10 @@ TIPOS = ["Trilha", "Enduro", "Motocross", "Velocross", "Rally", "Encontro"]
 WA = f"https://wa.me/{CFG['whatsapp']}"
 
 def esc(s): return html.escape(str(s), quote=True)
+def ld_json(x):
+    # JSON dentro de <script>: escapa < > & para nenhum texto fechar o bloco
+    return json.dumps(x, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+SAFE_URL = re.compile(r"^https?://[^\s\"'<>]+$", re.I)
 def data_br(d): return f"{d.day} de {MESES[d.month-1]} de {d.year}"
 def plink(key, camp): return f"{STORE}{PRODS[key]['url']}?utm_source=blog&utm_medium=artigo&utm_campaign={camp}"
 def pimg(key): return CDN + PRODS[key]["img"]
@@ -62,15 +66,21 @@ def render_body(p):
 
 def watch_box(p):
     if not p.get("acompanhar"): return ""
-    items = [x.split("|") for x in p["acompanhar"].split("; ") if "|" in x]
+    items = [x.split("|") for x in p["acompanhar"].split("; ") if "|" in x and SAFE_URL.match(x.split("|")[1].strip())]
     lis = "".join(f'<li><a href="{esc(u.strip())}" rel="noopener" target="_blank">{esc(n.strip())}</a></li>' for n, u in items)
     return f'<aside class="watch" aria-label="Onde acompanhar"><b>Onde acompanhar</b><ul>{lis}</ul></aside>'
 
 def minutos(p): return max(2, round(len(p["body"].split()) / 200))
 
 # ---------- eventos ----------
+_ok = []
 for e in EVENTS:
+    # dados que vêm de organizadores: validar antes de publicar
+    if e.get("uf") not in UFS or e.get("tipo") not in TIPOS or not SAFE_URL.match(e.get("link", "")):
+        print(f'AVISO: evento ignorado por dado inválido (uf, tipo ou link): {e.get("id")}', file=sys.stderr); continue
     e["d0"], e["d1"] = dt.date.fromisoformat(e["inicio"]), dt.date.fromisoformat(e.get("fim") or e["inicio"])
+    _ok.append(e)
+EVENTS = _ok
 UPCOMING = sorted([e for e in EVENTS if e["d1"] >= TODAY], key=lambda e: (not e.get("destaque"), e["d0"]))
 UPCOMING.sort(key=lambda e: e["d0"])
 
@@ -84,10 +94,10 @@ def ev_card(e, compact=False):
     badge = '<span class="vip">Organizador parceiro</span>' if e.get("destaque") else ""
     extra = "" if compact else (f'<p class="ev-note">{esc(e["nota"])}</p>' if e.get("nota") else "") + \
         f'<p class="ev-src">Fonte: {esc(e.get("fonte", "organizador"))}. Confirme data e inscrições com o organizador.</p>'
-    return (f'<article class="ev{" is-vip" if e.get("destaque") else ""}" data-uf="{e["uf"]}" data-tipo="{esc(e["tipo"])}" '
+    return (f'<article class="ev{" is-vip" if e.get("destaque") else ""}" data-uf="{esc(e["uf"])}" data-tipo="{esc(e["tipo"])}" '
             f'data-mes="{e["d0"]:%Y-%m}" data-fim="{e["d1"].isoformat()}">'
             f'<div class="ev-date">{ev_date(e)}</div><div class="ev-body"><div class="ev-tags"><span class="tag">{esc(e["tipo"])}</span>{badge}</div>'
-            f'<h3>{esc(e["nome"])}</h3><p class="ev-where">{esc(e["cidade"])} · {e["uf"]}</p>{extra}</div>'
+            f'<h3>{esc(e["nome"])}</h3><p class="ev-where">{esc(e["cidade"])} · {esc(e["uf"])}</p>{extra}</div>'
             f'<a class="ev-cta" href="{esc(e["link"])}" rel="noopener" target="_blank">Ver evento</a></article>')
 
 def ev_ld(e):
@@ -104,7 +114,7 @@ NAV = [("/", "Notícias", "home"), ("/agenda/", "Agenda off-road", "agenda"), ("
 def page(title, desc, path, main, *, og=None, ld=None, kind="website", nav=None, noindex=False):
     url = f"{BASE}{path}"
     og = og if (og and og.startswith("http")) else f"{BASE}{og or '/img/capa.jpg'}"
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    lds = "".join(f'<script type="application/ld+json">{ld_json(x)}</script>' for x in (ld or []))
     navh = "".join(f'<a href="{h}"{" aria-current=page" if k == nav else ""}>{t}</a>' for h, t, k in NAV)
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -214,7 +224,7 @@ def agenda(uf=None):
     empty_uf = f' em {nome}' if uf else ''
     main = (f'<section class="band img" style="--bg:url(/img/agenda.jpg)"><div class="wrap"><p class="kick">Agenda Raptor</p><h1>{esc(h1)}</h1>'
             f'<p class="lede">{lede}</p></div></section>'
-            f'<div class="wrap"><form class="filters" id="filtros" aria-label="Filtrar eventos" onsubmit="return false">'
+            f'<div class="wrap"><form class="filters" id="filtros" aria-label="Filtrar eventos">'
             f'<label>Estado<select id="f-uf" name="uf" data-fixed="{uf or ""}">{opts}</select></label>'
             f'<label>Mês<select id="f-mes" name="mes">{mopts}</select></label>'
             f'<div class="chips" role="group" aria-label="Modalidade">{chips}</div></form>'
