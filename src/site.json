@@ -1,0 +1,11 @@
+{
+  "base": "https://blog.raptorracing.online",
+  "loja": "https://www.raptorracing.com.br",
+  "whatsapp": "5547997612268",
+  "whatsapp_texto": "(47) 99761-2268",
+  "endereco": "Loja física em Camboriú (SC)",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Raptor+Racing+Cambori%C3%BA",
+  "plano_preco": "9,90",
+  "plano_link": "",
+  "video": "https://cdn.jsdelivr.net/gh/RaptorRacingOficial/site-videos@b938fdb78997e33f0c2139edfd5f52840a9bc220/rt-hero-hd.mp4"
+}
