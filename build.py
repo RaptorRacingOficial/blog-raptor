@@ -134,7 +134,7 @@ def page(title, desc, path, main, *, og=None, ld=None, kind="website", nav=None,
 <footer class="foot"><div class="wrap"><div class="row">
 <div class="fb"><img src="/img/logo-raptor.png" srcset="/img/logo-raptor@2x.png 2x" alt="Raptor Racing" width="150" height="70" loading="lazy">
 <p>Equipamento de motocross, trilha e enduro.<br>{esc(CFG["endereco"])}.</p></div>
-<ul><li><b>Blog</b></li><li><a href="/">Notícias</a></li><li><a href="/agenda/">Agenda off-road</a></li><li><a href="/anuncie/">Anuncie seu evento</a></li><li><a href="/rss.xml">RSS</a></li></ul>
+<ul><li><b>Blog</b></li><li><a href="/">Notícias</a></li><li><a href="/agenda/">Agenda off-road</a></li><li><a href="/anuncie/">Anuncie seu evento</a></li></ul>
 <ul><li><b>Loja</b></li><li><a href="{STORE}/?utm_source=blog&utm_medium=rodape">Loja online</a></li>
 <li><a href="{WA}">WhatsApp {esc(CFG["whatsapp_texto"])}</a></li><li><a href="{CFG["mapa"]}">Como chegar</a></li></ul>
 </div><div class="legal">Raptor Racing Factory Parts - CNPJ 16.603.538/0001-20</div></div></footer>
