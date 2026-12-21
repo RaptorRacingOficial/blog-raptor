@@ -26,17 +26,14 @@ Em trilha de mais de duas horas, só água pode não bastar, porque o suor leva 
 
 ## 3. Roupa ventilada, não roupa a menos
 
-É tentador andar de camiseta no calor, mas a queda continua doendo igual. O caminho é usar roupa feita para o calor: camisa leve e calça com painéis ventilados, que deixam o ar circular sem abrir mão da proteção nos joelhos e no quadril.
+É tentador andar de camiseta no calor, mas a queda continua doendo igual. O caminho é usar roupa feita para o calor: camisa leve e calça com painéis ventilados, que deixam o ar circular sem abrir mão da proteção nos joelhos e no quadril, como a [ASW Vented Ares](produto:vented-ares).
 
-[[produto:vented-ares|Calça com painéis ventilados para dias quentes.]]
 
 Um detalhe que muita gente esquece é a meia. Meia de algodão encharca e causa bolha dentro da bota. Meião técnico, como o [ASW Brace 2.0](produto:meiao), seca mais rápido e protege a canela do atrito com a bota.
 
 ## 4. Óculos sem embaçar
 
-Calor e esforço fazem o rosto suar, e óculos ruim embaça na primeira subida. Óculos com boa ventilação na armação e espuma que absorve o suor resolvem a maior parte do problema. Para trilha dentro da mata, onde a luz varia muito, lente clara é a escolha mais segura.
-
-[[produto:strata2|Óculos com lente clara, bom para mata fechada e dia nublado.]]
+Calor e esforço fazem o rosto suar, e óculos ruim embaça na primeira subida. Óculos com boa ventilação na armação e espuma que absorve o suor resolvem a maior parte do problema. Para trilha dentro da mata, onde a luz varia muito, lente clara é a escolha mais segura, como a do [100% Strata 2](produto:strata2).
 
 ## 5. Cuide da moto também
 

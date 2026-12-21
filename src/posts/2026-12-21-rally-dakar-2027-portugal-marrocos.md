@@ -5,6 +5,7 @@ cat: competicoes
 img: https://images.unsplash.com/photo-1759731689012-270c51ef619c
 alt: Piloto de moto atravessando dunas de areia no fim de tarde
 credito: Ciprian Stoenescu|https://unsplash.com/photos/c-b8lCkI-Uw
+acompanhar: Site oficial do Dakar (etapas, classificação ao vivo e vídeos)|https://www.dakar.com/
 produtos: tank-lite, elevate, supertech, vented-ares
 ---
 
@@ -28,9 +29,7 @@ Ninguém aqui vai rodar 8 mil quilômetros em duas semanas, mas quem faz trilha 
 
 ### 1. Água é equipamento, não detalhe
 
-No Dakar, o piloto carrega água no corpo porque não dá para parar a cada sede. Numa trilha de 5 ou 6 horas no verão é igual: se a água está numa garrafa amarrada na moto, você bebe menos do que precisa. Uma mochila de hidratação com mangueira resolve, porque dá para beber em movimento.
-
-[[produto:tank-lite|Mochila de hidratação leve, com mangueira para beber sem parar a moto.]]
+No Dakar, o piloto carrega água no corpo porque não dá para parar a cada sede. Numa trilha de 5 ou 6 horas no verão é igual: se a água está numa garrafa amarrada na moto, você bebe menos do que precisa. Uma [mochila de hidratação](produto:tank-lite) com mangueira resolve, porque dá para beber em movimento.
 
 ### 2. Bota boa evita o fim de semana perdido
 
@@ -38,16 +37,14 @@ Pedra solta é onde mais se torce tornozelo. Os pilotos de rali usam bota de end
 
 ### 3. Óculos com lente clara para o fim do dia
 
-Trilha que começa de manhã costuma terminar com pouca luz, e é aí que lente escura atrapalha. Ter uma lente clara (ou um segundo óculos na mochila) faz diferença na descida de volta.
-
-[[produto:supertech|Lente clear, boa para fim de tarde, mata fechada e dia nublado.]]
+Trilha que começa de manhã costuma terminar com pouca luz, e é aí que lente escura atrapalha. Ter uma lente clara (ou um segundo óculos na mochila) faz diferença na descida de volta. Um modelo de lente clear, como o [Alpinestars Supertech](produto:supertech), resolve.
 
 ### 4. Roupa que ventila
 
 No calor, calça e camisa sem ventilação cobram o preço depois de duas horas. Calças com painéis ventilados, como a [ASW Vented Ares](produto:vented-ares), ajudam a manter a temperatura do corpo sem abrir mão da proteção.
 
-## Como assistir
+## Como acompanhar
 
-As etapas costumam ter resumo diário no site e nas redes oficiais do Dakar, e os canais de esporte a motor no Brasil geralmente exibem os melhores momentos. Como a largada é em 9 de janeiro, o fim de semana de abertura coincide com o início do Supercross americano em Anaheim, então janeiro promete para quem acompanha esporte na terra.
+O [site oficial do Dakar](https://www.dakar.com/) publica a classificação ao vivo, os mapas de cada etapa e resumos em vídeo todos os dias. Os links estão no quadro "Onde acompanhar" no começo do artigo. Como a largada é em 9 de janeiro, o fim de semana de abertura coincide com o início do Supercross americano em Anaheim, então janeiro promete para quem acompanha esporte na terra.
 
 > Planeja uma trilha longa para as férias? Passa na nossa loja em Camboriú ou chama no WhatsApp que a gente ajuda a montar o equipamento.

@@ -60,6 +60,12 @@ def render_body(p):
     out = markdown.markdown(txt, extensions=["tables", "smarty"])
     return re.sub(r"<p>RTPRODCARD(\d+)</p>", lambda m: cards[int(m.group(1))], out)
 
+def watch_box(p):
+    if not p.get("acompanhar"): return ""
+    items = [x.split("|") for x in p["acompanhar"].split("; ") if "|" in x]
+    lis = "".join(f'<li><a href="{esc(u.strip())}" rel="noopener" target="_blank">{esc(n.strip())}</a></li>' for n, u in items)
+    return f'<aside class="watch" aria-label="Onde acompanhar"><b>Onde acompanhar</b><ul>{lis}</ul></aside>'
+
 def minutos(p): return max(2, round(len(p["body"].split()) / 200))
 
 # ---------- eventos ----------
@@ -184,8 +190,8 @@ def article(p, others):
             f'<span class="tag">{CATS[p["cat"]]}</span><h1>{esc(p["title"])}</h1><p class="lede">{esc(p["desc"])}</p>'
             f'<div class="byline"><span>Equipe Raptor Racing</span><time datetime="{p["date"].isoformat()}">{data_br(p["date"])}</time><span>{minutos(p)} min de leitura</span></div></div></header>'
             f'<div class="wrap"><div class="hero-ph"><img src="{img_url(p["img"], 2000)}" alt="{esc(p.get("alt", p["title"]))}" fetchpriority="high"></div>{credit}'
-            f'<div class="body">{body}</div></div>'
-            + (f'<section class="gear"><div class="wrap"><h2>Equipamento citado</h2><div class="gear-grid">{gear}</div></div></section>' if gear else "")
+            f'<div class="body">{watch_box(p)}{body}</div></div>'
+            + (f'<section class="gear"><div class="wrap"><h2>Citados no artigo</h2><div class="gear-grid">{gear}</div></div></section>' if gear else "")
             + "</article>" + ev_strip(UPCOMING[:4])
             + (f'<section class="next"><div class="wrap"><h2>Leia também</h2><div class="grid">{"".join(card_html(o) for o in others[:3])}</div></div></section>' if others else ""))
     return page(f'{p["title"]} | Blog Raptor Racing', p["desc"], f'/{p["slug"]}/', main, og=img_url(p["img"], 1200), ld=ld, kind="article", nav="home")
