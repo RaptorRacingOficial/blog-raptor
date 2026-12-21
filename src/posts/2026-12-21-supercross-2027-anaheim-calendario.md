@@ -74,4 +74,4 @@ O Supercross é a vitrine da indústria, e muita coisa que aparece na TV em jane
 - **Óculos:** pista de estádio tem holofote forte e reflexo, por isso tanta gente usa lente espelhada à noite. Aqui no Brasil, de dia, a [lente espelhada](produto:armega) também ajuda contra o sol.
 - **Roupa:** camisa e calça de Supercross são justas e leves, porque o piloto passa a corrida em pé, saltando.
 
-> Para acompanhar etapa por etapa, veja os links do quadro "Onde acompanhar" no começo do artigo. A [Agenda off-road](/agenda/) do blog traz os campeonatos daqui do Brasil.
+> Para acompanhar etapa por etapa, veja os links do quadro "Onde acompanhar" no começo do artigo. O [Calendário Raptor](/calendario/) do blog traz os campeonatos daqui do Brasil.

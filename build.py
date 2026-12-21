@@ -109,7 +109,7 @@ def ev_ld(e):
             "organizer": {"@type": "Organization", "name": e.get("organizador", e["nome"])}}
 
 # ---------- layout ----------
-NAV = [("/", "Notícias", "home"), ("/agenda/", "Agenda off-road", "agenda"), ("/anuncie/", "Anuncie seu evento", "anuncie")]
+NAV = [("/", "Notícias", "home"), ("/calendario/", "Calendário Raptor", "agenda"), ("/anuncie/", "Anuncie seu evento", "anuncie")]
 
 def page(title, desc, path, main, *, og=None, ld=None, kind="website", nav=None, noindex=False):
     url = f"{BASE}{path}"
@@ -134,7 +134,7 @@ def page(title, desc, path, main, *, og=None, ld=None, kind="website", nav=None,
 <footer class="foot"><div class="wrap"><div class="row">
 <div class="fb"><img src="/img/logo-raptor.png" srcset="/img/logo-raptor@2x.png 2x" alt="Raptor Racing" width="150" height="70" loading="lazy">
 <p>Equipamento de motocross, trilha e enduro.<br>{esc(CFG["endereco"])}.</p></div>
-<ul><li><b>Blog</b></li><li><a href="/">Notícias</a></li><li><a href="/agenda/">Agenda off-road</a></li><li><a href="/anuncie/">Anuncie seu evento</a></li></ul>
+<ul><li><b>Blog</b></li><li><a href="/">Notícias</a></li><li><a href="/calendario/">Calendário Raptor</a></li><li><a href="/anuncie/">Anuncie seu evento</a></li></ul>
 <ul><li><b>Loja</b></li><li><a href="{STORE}/?utm_source=blog&utm_medium=rodape">Loja online</a></li>
 <li><a href="{WA}">WhatsApp {esc(CFG["whatsapp_texto"])}</a></li><li><a href="{CFG["mapa"]}">Como chegar</a></li></ul>
 </div><div class="legal">Raptor Racing Factory Parts - CNPJ 16.603.538/0001-20</div></div></footer>
@@ -146,20 +146,20 @@ def card_html(p, tag="h3", big=False):
             f'<span>{data_br(p["date"])}</span></div><{tag}>{esc(p["title"])}</{tag}><p>{esc(p["desc"])}</p>'
             f'{"<span class=more>Ler artigo</span>" if big else ""}</div></a>')
 
-def ev_strip(evs, title="Próximos eventos", link="/agenda/"):
+def ev_strip(evs, title="Próximos eventos", link="/calendario/"):
     if not evs: return ""
-    return (f'<section class="strip"><div class="wrap"><div class="strip-h"><h2>{title}</h2><a href="{link}">Ver agenda completa</a></div>'
+    return (f'<section class="strip"><div class="wrap"><div class="strip-h"><h2>{title}</h2><a href="{link}">Ver calendário completo</a></div>'
             f'<div class="strip-grid">{"".join(ev_card(e, compact=True) for e in evs)}</div></div></section>')
 
-CTA = (f'<section class="cta"><div class="wrap"><div><p class="kick">Para organizadores</p><h2>Seu evento na agenda por R$ {CFG["plano_preco"]} por mês</h2>'
+CTA = (f'<section class="cta"><div class="wrap"><div><p class="kick">Para organizadores</p><h2>Seu evento no Calendário Raptor por R$ {CFG["plano_preco"]} por mês</h2>'
        f'<p>Trilhas, enduros, motocross e encontros. Quem procura evento no seu estado encontra o seu.</p></div>'
        f'<a class="btn" href="/anuncie/">Quero anunciar</a></div></section>')
 
 def home(posts):
     hero = (f'<section class="hero"><video autoplay muted loop playsinline preload="metadata" poster="/img/capa.jpg" aria-hidden="true">'
             f'<source src="{CFG["video"]}" type="video/mp4"></video><div class="wrap hero-in"><p class="kick">Blog Raptor Racing</p>'
-            f'<h1>Terra, pista<br>e trilha</h1><p class="lede">Notícias, guias de equipamento e a agenda off-road do Brasil, feitos por quem vive o esporte em Camboriú (SC).</p>'
-            f'<div class="hero-btns"><a class="btn" href="/agenda/">Ver agenda de eventos</a><a class="btn ghost" href="{STORE}/?utm_source=blog&utm_medium=hero">Ir para a loja</a></div></div></section>')
+            f'<h1>Terra, pista<br>e trilha</h1><p class="lede">Notícias, guias de equipamento e o calendário de eventos off-road do Brasil, feitos por quem vive o esporte em Camboriú (SC).</p>'
+            f'<div class="hero-btns"><a class="btn" href="/calendario/">Ver calendário de eventos</a><a class="btn ghost" href="{STORE}/?utm_source=blog&utm_medium=hero">Ir para a loja</a></div></div></section>')
     cats = "".join(f'<a href="/categoria/{k}/">{v}</a>' for k, v in CATS.items() if any(p["cat"] == k for p in posts))
     body = f'<div class="wrap"><div class="sec-h"><h2>Últimas do blog</h2><div class="cats">{cats}</div></div>'
     if posts:
@@ -168,8 +168,8 @@ def home(posts):
     body += "</div>"
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Blog Raptor Racing", "url": BASE + "/", "inLanguage": "pt-BR",
            "publisher": {"@type": "Organization", "name": "Raptor Racing", "url": STORE, "logo": BASE + "/img/logo-raptor@2x.png"}}]
-    return page("Blog Raptor Racing | Motocross, trilha, enduro e agenda off-road",
-                "Notícias, guias de equipamento e agenda de eventos off-road por estado. Blog da Raptor Racing, de Camboriú (SC).",
+    return page("Blog Raptor Racing | Motocross, trilha, enduro e calendário de eventos",
+                "Notícias, guias de equipamento e calendário de eventos off-road por estado. Blog da Raptor Racing, de Camboriú (SC).",
                 "/", hero + ev_strip(UPCOMING[:4]) + body + CTA, ld=ld, nav="home")
 
 def listing(posts, k):
@@ -218,11 +218,11 @@ def agenda(uf=None):
     chips = '<button type="button" class="chip" aria-pressed="true" data-tipo="">Todos</button>' + "".join(
         f'<button type="button" class="chip" aria-pressed="false" data-tipo="{t}">{t}</button>' for t in TIPOS if any(e["tipo"] == t for e in UPCOMING))
     nome = UFS.get(uf)
-    h1 = f"Eventos off-road em {nome}" if uf else "Agenda off-road"
+    h1 = f"Eventos off-road em {nome}" if uf else "Calendário Raptor"
     lede = (f"Trilhas, enduros, motocross e rallies em {nome}. Escolha outro estado para ver mais." if uf else
             "Trilhas, enduros, motocross e rallies pelo Brasil. Escolha o seu estado e veja o que tem perto de você.")
     empty_uf = f' em {nome}' if uf else ''
-    main = (f'<section class="band img" style="--bg:url(/img/agenda.jpg)"><div class="wrap"><p class="kick">Agenda Raptor</p><h1>{esc(h1)}</h1>'
+    main = (f'<section class="band img" style="--bg:url(/img/agenda.jpg)"><div class="wrap"><p class="kick">Calendário Raptor</p><h1>{esc(h1)}</h1>'
             f'<p class="lede">{lede}</p></div></section>'
             f'<div class="wrap"><form class="filters" id="filtros" aria-label="Filtrar eventos">'
             f'<label>Estado<select id="f-uf" name="uf" data-fixed="{uf or ""}">{opts}</select></label>'
@@ -234,15 +234,15 @@ def agenda(uf=None):
             f'<p>Organiza trilha, enduro ou motocross na sua região? Coloque seu evento aqui por R$ {CFG["plano_preco"]} por mês.</p>'
             f'<a class="btn" href="/anuncie/">Anunciar meu evento</a></div>'
             f'<p class="disclaimer">As datas vêm dos organizadores e de fontes públicas e podem mudar. Sempre confirme no site ou nas redes do evento antes de viajar. '
-            f'Viu um erro? <a href="{WA}?text={quote("Oi! Vi um erro na agenda off-road do blog:")}">Avise pelo WhatsApp</a>.</p>'
-            f'<nav class="ufs" aria-label="Agenda por estado"><h2>Agenda por estado</h2>'
-            + "".join(f'<a href="/agenda/{u.lower()}/"{" aria-current=page" if u == uf else ""}>{n}{f" <i>{counts[u]}</i>" if counts[u] else ""}</a>' for u, n in UFS.items())
+            f'Viu um erro? <a href="{WA}?text={quote("Oi! Vi um erro no Calendário Raptor do blog:")}">Avise pelo WhatsApp</a>.</p>'
+            f'<nav class="ufs" aria-label="Eventos por estado"><h2>Eventos por estado</h2>'
+            + "".join(f'<a href="/calendario/{u.lower()}/"{" aria-current=page" if u == uf else ""}>{n}{f" <i>{counts[u]}</i>" if counts[u] else ""}</a>' for u, n in UFS.items())
             + f'</nav></div>{CTA}<script src="/js/agenda.js" defer></script>')
     ld = [ev_ld(e) for e in evs[:40]]
-    title = f"Eventos off-road em {nome} 2027: trilhas, enduro e motocross | Raptor" if uf else "Agenda off-road 2027: trilhas, enduro e motocross por estado | Raptor"
+    title = f"Eventos off-road em {nome} 2027: trilhas, enduro e motocross | Raptor" if uf else "Calendário Raptor 2027: trilhas, enduro e motocross por estado"
     desc = (f"Calendário de trilhas de moto, enduros, motocross e rallies em {nome}. Filtre por mês e modalidade." if uf else
             "Calendário de trilhas de moto, enduros, motocross e rallies no Brasil. Filtre por estado, mês e modalidade.")
-    path = f"/agenda/{uf.lower()}/" if uf else "/agenda/"
+    path = f"/calendario/{uf.lower()}/" if uf else "/calendario/"
     return page(title, desc, path, main, og="/img/agenda.jpg", ld=ld, nav="agenda", noindex=bool(uf) and not evs)
 
 def anuncie():
@@ -259,13 +259,13 @@ def anuncie():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     main = (f'<section class="band img" style="--bg:url(/img/anuncie.jpg)"><div class="wrap"><p class="kick">Para organizadores</p>'
-            f'<h1>Coloque seu evento na agenda off-road</h1><p class="lede">Quem procura trilha, enduro ou motocross no seu estado vai encontrar o seu evento. '
+            f'<h1>Coloque seu evento no Calendário Raptor</h1><p class="lede">Quem procura trilha, enduro ou motocross no seu estado vai encontrar o seu evento. '
             f'Por R$ {p} por mês.</p><a class="btn" href="#form">Anunciar meu evento</a></div></section>'
             f'<div class="wrap"><section class="plan"><div class="price"><p class="kick">Plano organizador</p><p class="v"><small>R$</small>{p}<small>/mês</small></p>'
             f'<p>Cancele quando quiser.</p></div><ul class="incl">'
             f'<li><b>Eventos ilimitados</b> enquanto a assinatura estiver ativa</li>'
             f'<li><b>Página do seu estado</b> no Google: “eventos off-road em …”</li>'
-            f'<li><b>Selo de organizador parceiro</b> e destaque no topo da agenda</li>'
+            f'<li><b>Selo de organizador parceiro</b> e destaque no topo do calendário</li>'
             f'<li><b>Link direto</b> para a inscrição e o WhatsApp do evento</li>'
             f'<li><b>Aparece no blog</b>, na faixa “Próximos eventos” de cada artigo</li></ul></section>'
             f'<section class="steps"><h2>Como funciona</h2><ol><li><b>Preencha</b> os dados do evento aqui embaixo.</li>'
@@ -286,8 +286,8 @@ def anuncie():
             f'<button class="btn" type="submit">Enviar pelo WhatsApp</button>{pay}</form></section>'
             f'<section class="faq"><h2>Perguntas frequentes</h2>{"".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)}</section></div>'
             f'<script src="/js/anuncie.js" defer></script>')
-    return page(f"Anuncie seu evento off-road por R$ {p}/mês | Agenda Raptor Racing",
-                "Organizadores de trilhas, enduros e motocross: coloquem seus eventos na Agenda Off-Road da Raptor Racing por R$ " + p + " por mês.",
+    return page(f"Anuncie seu evento off-road por R$ {p}/mês | Calendário Raptor",
+                "Organizadores de trilhas, enduros e motocross: coloquem seus eventos no Calendário Raptor, da Raptor Racing, por R$ " + p + " por mês.",
                 "/anuncie/", main, og="/img/anuncie.jpg", ld=[faq_ld], nav="anuncie")
 
 def write(rel, txt):
@@ -303,19 +303,19 @@ if __name__ == "__main__":
         ps = [p for p in ALL if p["cat"] == k]
         if ps: write(f"categoria/{k}/index.html", listing(ps, k))
     for p in ALL: write(f'{p["slug"]}/index.html', article(p, [o for o in ALL if o is not p]))
-    write("agenda/index.html", agenda())
-    for u in UFS: write(f"agenda/{u.lower()}/index.html", agenda(u))
+    write("calendario/index.html", agenda())
+    for u in UFS: write(f"calendario/{u.lower()}/index.html", agenda(u))
     write("anuncie/index.html", anuncie())
     ufs_on = [u for u in UFS if any(e["uf"] == u for e in UPCOMING)]
-    urls = [("/", None), ("/agenda/", None), ("/anuncie/", None)] + [(f'/{p["slug"]}/', p["date"]) for p in ALL] \
-         + [(f"/categoria/{k}/", None) for k in CATS if any(p["cat"] == k for p in ALL)] + [(f"/agenda/{u.lower()}/", None) for u in ufs_on]
+    urls = [("/", None), ("/calendario/", None), ("/anuncie/", None)] + [(f'/{p["slug"]}/', p["date"]) for p in ALL] \
+         + [(f"/categoria/{k}/", None) for k in CATS if any(p["cat"] == k for p in ALL)] + [(f"/calendario/{u.lower()}/", None) for u in ufs_on]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{BASE}{u}</loc>{f'<lastmod>{d.isoformat()}</lastmod>' if d else ''}</url>" for u, d in urls) + "</urlset>\n")
     items = "".join(f'<item><title>{esc(p["title"])}</title><link>{BASE}/{p["slug"]}/</link><guid>{BASE}/{p["slug"]}/</guid>'
                     f'<pubDate>{dt.datetime.combine(p["date"], dt.time(9)).strftime("%a, %d %b %Y %H:%M:%S -0300")}</pubDate>'
                     f'<description>{esc(p["desc"])}</description></item>' for p in ALL)
     write("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Blog Raptor Racing</title><link>{BASE}/</link>'
-          f'<description>Motocross, trilha, enduro e agenda off-road</description><language>pt-BR</language>{items}</channel></rss>\n')
+          f'<description>Motocross, trilha, enduro e calendário de eventos off-road</description><language>pt-BR</language>{items}</channel></rss>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     write("404.html", page("Página não encontrada | Blog Raptor Racing", "Página não encontrada.", "/404",
           '<section class="band"><div class="wrap"><p class="kick">Erro 404</p><h1>Saiu da pista</h1><p class="lede">Essa página não existe.</p>'

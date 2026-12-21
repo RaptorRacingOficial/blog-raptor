@@ -1,0 +1,3 @@
+/agenda /calendario/ 301
+/agenda/ /calendario/ 301
+/agenda/* /calendario/:splat 301

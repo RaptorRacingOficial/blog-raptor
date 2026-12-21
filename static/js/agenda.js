@@ -20,7 +20,7 @@
   }
   uf.addEventListener('change', () => {
     try { localStorage.setItem('rt-uf', uf.value); } catch (e) {}
-    if (fixed) { location.href = uf.value ? `/agenda/${uf.value.toLowerCase()}/` : '/agenda/'; return; }
+    if (fixed) { location.href = uf.value ? `/calendario/${uf.value.toLowerCase()}/` : '/calendario/'; return; }
     apply();
   });
   mes.addEventListener('change', apply);

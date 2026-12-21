@@ -7,7 +7,7 @@
     if (!f.reportValidity()) return;
     const uf = document.getElementById('a-uf');
     const msg = [
-      'Olá! Quero anunciar meu evento na Agenda Off-Road da Raptor (plano de R$ 9,90/mês).', '',
+      'Olá! Quero anunciar meu evento no Calendário Raptor (plano de R$ 9,90/mês).', '',
       `*Evento:* ${v('a-nome')}`, `*Modalidade:* ${v('a-tipo')}`,
       `*Data:* ${br(v('a-ini'))}${v('a-fim') && v('a-fim') !== v('a-ini') ? ' a ' + br(v('a-fim')) : ''}`,
       `*Local:* ${v('a-cidade')} - ${uf.value}`, `*Inscrição:* ${v('a-link')}`,
